@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dcecf2">
+  <title>飘雪小院</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="飘雪小院游戏场景"></canvas>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="飘雪小院首页">
+        <span class="brand-mark">雪</span>
+        <span><strong>飘雪小院</strong><small>WINTER COURTYARD</small></span>
+      </a>
+      <div class="weather-pill"><span class="weather-icon">❄</span><span>初雪 · 微风</span><i></i><span id="clock">15:28</span></div>
+      <div class="top-actions">
+        <button class="icon-button" id="sound-toggle" aria-label="切换音效" title="切换音效">♫</button>
+        <button class="icon-button" id="help-button" aria-label="游戏说明" title="游戏说明">?</button>
+        <div class="coin-pill"><span>✦</span><strong id="coin-count">0</strong><small>雪花币</small></div>
+      </div>
+    </header>
+
+    <aside class="quest-card">
+      <div class="card-eyebrow"><span class="sparkle">✦</span> 今日小愿望</div>
+      <h1>把冬日过成<br>喜欢的样子</h1>
+      <p>在小院里散散步，和朋友们<br>一起玩点雪天的小把戏。</p>
+      <div class="quest-progress">
+        <div class="progress-label"><span>小院探索</span><b id="quest-progress">0 / 4</b></div>
+        <div class="progress-track"><span id="quest-bar"></span></div>
+      </div>
+      <div class="quest-note"><span>✧</span> 完成任意 4 项活动，收下今日礼物</div>
+      <div class="reward-row"><span class="reward-icon">🎁</span><span><b>今日礼物</b><small>雪花币 × 80</small></span><span class="reward-status" id="reward-status">待领取</span></div>
+    </aside>
+
+    <div class="location-hint" id="location-hint">
+      <span class="hint-dot"></span>
+      <span id="hint-text">跟着雪路去逛逛吧</span>
+      <kbd>W A S D</kbd>
+    </div>
+
+    <nav class="activity-dock" aria-label="小院活动">
+      <div class="dock-heading"><span>小院活动</span><button id="map-toggle" title="显示活动地图">⌖</button></div>
+      <div class="activity-list" id="activity-list"></div>
+      <div class="dock-foot"><span class="online-dot"></span> 小院开放中 <span class="dock-separator">·</span> 适合慢慢逛</div>
+    </nav>
+
+    <div class="interaction-prompt" id="interaction-prompt">
+      <span class="prompt-key">E</span><span id="prompt-label">开始活动</span>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="activity-modal" id="activity-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></section>
+    </div>
+    <div class="map-backdrop" id="map-backdrop" hidden>
+      <section class="map-card" role="dialog" aria-modal="true" aria-labelledby="map-title">
+        <button class="close-button map-close" id="map-close" aria-label="关闭地图">×</button>
+        <div class="card-eyebrow">慢游路线</div>
+        <h2 id="map-title">小院活动地图</h2>
+        <p>点选一处，沿着雪路去看看。</p>
+        <div class="map-grid" id="map-grid"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
